@@ -1,0 +1,18 @@
+{
+  "name": "cypress-e2e-para-choti",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "End-to-end tests with Cypress for the para-choti web app",
+  "scripts": {
+    "test": "start-server-and-test serve http-get://127.0.0.1:5199 cy:run",
+    "open": "start-server-and-test serve http-get://127.0.0.1:5199 cy:open",
+    "serve": "node scripts/serve-app.mjs",
+    "cy:run": "ELECTRON_EXTRA_LAUNCH_ARGS='--use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist' cypress run",
+    "cy:open": "cypress open --e2e"
+  },
+  "devDependencies": {
+    "cypress": "^16.7.0",
+    "start-server-and-test": "^3.0.13"
+  }
+}
