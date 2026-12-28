@@ -11,11 +11,13 @@ pnpm install
 pnpm browser:install   # descarga Chrome for Testing en .browsers/
 cp .env.example .env   # ajustar APP_DIR si para-choti está en otra carpeta
 pnpm test              # levanta la app, corre toda la suite y la apaga
+pnpm report            # abre el reporte HTML de la última corrida
 ```
 
 | Script | Uso |
 |--------|-----|
 | `pnpm test` | Suite completa sin interfaz |
+| `pnpm report` | Abre `cypress-report/index.html`, con las capturas de los fallos |
 | `pnpm open` | Interfaz de Cypress, para escribir y depurar pruebas |
 | `pnpm serve` | Solo la app, en `http://127.0.0.1:5199` |
 | `pnpm cy:run --spec cypress/e2e/cake.cy.js` | Un solo spec, con `pnpm serve` en otra terminal |

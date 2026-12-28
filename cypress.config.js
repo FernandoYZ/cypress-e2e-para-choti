@@ -1,4 +1,5 @@
 import { defineConfig } from 'cypress';
+import htmlReport from 'cypress-mochawesome-reporter/plugin.js';
 import { chromeForTesting } from './scripts/browser.mjs';
 import { BASE_URL, loadAppConfig } from './scripts/app.mjs';
 
@@ -7,6 +8,15 @@ const SOFTWARE_WEBGL = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'
 
 export default defineConfig({
   defaultBrowser: 'chrome-for-testing',
+  // One self-contained HTML file for all specs, with the screenshots of any failure.
+  reporter: 'cypress-mochawesome-reporter',
+  reporterOptions: {
+    reportDir: 'cypress-report',
+    reportPageTitle: 'para-choti E2E',
+    charts: true,
+    embeddedScreenshots: true,
+    inlineAssets: true,
+  },
   expose: { app: await loadAppConfig() },
   viewportWidth: 412,
   viewportHeight: 915,
@@ -15,6 +25,7 @@ export default defineConfig({
   e2e: {
     baseUrl: BASE_URL,
     setupNodeEvents(on, config) {
+      htmlReport(on);
       on('before:browser:launch', (browser, launchOptions) => {
         if (browser.family === 'chromium') {
           launchOptions.args.push(...SOFTWARE_WEBGL);

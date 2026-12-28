@@ -3,6 +3,7 @@ node_modules/
 /.browsers/
 .env
 # Cypress output
+/cypress-report/
 /cypress/screenshots/
 /cypress/videos/
 /cypress/downloads/

@@ -6,6 +6,7 @@
   "description": "End-to-end tests with Cypress for the para-choti web app",
   "scripts": {
     "test": "start-server-and-test serve http-get://127.0.0.1:5199 cy:run",
+    "report": "xdg-open cypress-report/index.html",
     "open": "start-server-and-test serve http-get://127.0.0.1:5199 cy:open",
     "serve": "node scripts/serve-app.mjs",
     "cy:run": "cypress run",
@@ -15,6 +16,7 @@
   "devDependencies": {
     "@puppeteer/browsers": "^3.3.3",
     "cypress": "^16.7.0",
+    "cypress-mochawesome-reporter": "^5.0.0",
     "start-server-and-test": "^3.0.13"
   }
 }
