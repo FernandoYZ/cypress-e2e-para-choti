@@ -1,4 +1,6 @@
 node_modules/
+# Downloaded by `pnpm browser:install`
+/.browsers/
 .env
 # Cypress output
 /cypress/screenshots/

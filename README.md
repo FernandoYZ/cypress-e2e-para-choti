@@ -8,6 +8,7 @@ Requisitos: Linux, Node.js 24 o superior, pnpm y el repositorio `para-choti` con
 
 ```bash
 pnpm install
+pnpm browser:install   # descarga Chrome for Testing en .browsers/
 cp .env.example .env   # ajustar APP_DIR si para-choti está en otra carpeta
 pnpm test              # levanta la app, corre toda la suite y la apaga
 ```
@@ -18,7 +19,8 @@ pnpm test              # levanta la app, corre toda la suite y la apaga
 | `pnpm open` | Interfaz de Cypress, para escribir y depurar pruebas |
 | `pnpm serve` | Solo la app, en `http://127.0.0.1:5199` |
 | `pnpm cy:run --spec cypress/e2e/cake.cy.js` | Un solo spec, con `pnpm serve` en otra terminal |
-| `pnpm cy:run --browser chrome` | Otro navegador instalado |
+| `pnpm cy:run --browser firefox` | Otro navegador instalado |
+| `pnpm browser:install` | Descarga el navegador de las pruebas |
 
 ## Qué se prueba
 
@@ -47,4 +49,4 @@ El PIN y los textos se leen de `src/config.js` de la app: personalizar el regalo
 
 - **Un spec por escena.** Cada prueba entra directo con `?scene=N`; solo `journey` recorre todo.
 - **WebGL por software.** Sin interfaz no hay GPU, así que se dibuja con SwiftShader. Sin esas opciones, la rosa y la torta muestran su pantalla de emergencia.
-- **Electron** es el navegador por defecto porque viene con Cypress, pero está deprecado. Al actualizar Cypress habrá que pasar a Chrome.
+- **Chrome for Testing**, con versión fija en `scripts/browser.mjs`: Cypress lo recomienda y deprecó Electron. Para actualizarlo, cambiar la versión y correr `pnpm browser:install`.

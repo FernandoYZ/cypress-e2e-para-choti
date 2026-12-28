@@ -8,10 +8,12 @@
     "test": "start-server-and-test serve http-get://127.0.0.1:5199 cy:run",
     "open": "start-server-and-test serve http-get://127.0.0.1:5199 cy:open",
     "serve": "node scripts/serve-app.mjs",
-    "cy:run": "ELECTRON_EXTRA_LAUNCH_ARGS='--use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist' cypress run",
-    "cy:open": "cypress open --e2e"
+    "cy:run": "cypress run",
+    "cy:open": "cypress open --e2e",
+    "browser:install": "node scripts/browser.mjs"
   },
   "devDependencies": {
+    "@puppeteer/browsers": "^3.3.3",
     "cypress": "^16.7.0",
     "start-server-and-test": "^3.0.13"
   }
